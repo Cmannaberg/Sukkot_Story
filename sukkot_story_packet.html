@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Three Sisters and the Sukkah Dream — OKCJS Story Packet</title>
+<style>
+  :root {
+    --corn-gold: #C8962A;
+    --harvest-orange: #C96B2A;
+    --earth-brown: #5C3D1E;
+    --bean-red: #8B2E2E;
+    --squash-amber: #D4A017;
+    --leaf-green: #4A6741;
+    --sky-blue: #7BA3C0;
+    --parchment: #F5EDD6;
+    --parchment-dark: #EAD9B5;
+    --text-dark: #2C1A0E;
+    --text-mid: #4A3020;
+    --border: #C8962A44;
+    --white-smoke: #FAF6EE;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--parchment);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--earth-brown) 0%, var(--bean-red) 40%, var(--harvest-orange) 100%);
+    color: var(--parchment);
+    padding: 2rem 2rem 1.5rem;
+    text-align: center;
+    border-bottom: 4px solid var(--corn-gold);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: "🌽 🌿 🎃";
+    position: absolute;
+    top: 10px; left: 16px;
+    font-size: 1.4rem;
+    opacity: 0.5;
+    letter-spacing: 6px;
+  }
+  header::after {
+    content: "✡ 🍂 ✡";
+    position: absolute;
+    top: 10px; right: 16px;
+    font-size: 1.2rem;
+    opacity: 0.5;
+    letter-spacing: 6px;
+  }
+  header h1 {
+    font-size: 1.9rem;
+    font-style: italic;
+    letter-spacing: 0.03em;
+    text-shadow: 1px 2px 4px rgba(0,0,0,0.4);
+    margin-bottom: 0.3rem;
+  }
+  header .subtitle {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    font-style: normal;
+    letter-spacing: 0.06em;
+  }
+  header .meta {
+    margin-top: 0.7rem;
+    font-size: 0.8rem;
+    opacity: 0.7;
+    font-family: 'Courier New', monospace;
+  }
+
+  /* ── TABS ── */
+  .tab-bar {
+    display: flex;
+    background: var(--earth-brown);
+    border-bottom: 3px solid var(--corn-gold);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 0.85rem 1.2rem;
+    background: transparent;
+    border: none;
+    color: var(--parchment-dark);
+    font-family: 'Georgia', serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-right: 1px solid rgba(200,150,42,0.3);
+    transition: background 0.2s, color 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .tab-btn:hover { background: rgba(200,150,42,0.2); color: var(--parchment); }
+  .tab-btn.active {
+    background: var(--corn-gold);
+    color: var(--earth-brown);
+    font-weight: bold;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .tab-content { display: none; padding: 2rem; max-width: 960px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+
+  /* ── SHARED COMPONENTS ── */
+  h2 {
+    font-size: 1.5rem;
+    color: var(--bean-red);
+    border-bottom: 2px solid var(--corn-gold);
+    padding-bottom: 0.4rem;
+    margin-bottom: 1.4rem;
+    margin-top: 0.2rem;
+  }
+  h3 {
+    font-size: 1.15rem;
+    color: var(--earth-brown);
+    margin-bottom: 0.5rem;
+    margin-top: 1.4rem;
+  }
+  h4 {
+    font-size: 1rem;
+    color: var(--harvest-orange);
+    margin-bottom: 0.3rem;
+    margin-top: 1rem;
+  }
+  p { line-height: 1.75; margin-bottom: 0.8rem; color: var(--text-mid); font-size: 0.97rem; }
+  ul, ol { padding-left: 1.5rem; margin-bottom: 0.8rem; }
+  li { line-height: 1.7; color: var(--text-mid); font-size: 0.95rem; margin-bottom: 0.2rem; }
+  em { color: var(--bean-red); font-style: italic; }
+  strong { color: var(--earth-brown); }
+
+  .placeholder {
+    background: #fff8e7;
+    border: 2px dashed var(--squash-amber);
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    font-style: italic;
+    color: #7a5c1e;
+    font-size: 0.88rem;
+    margin: 0.5rem 0 1rem;
+  }
+  .placeholder::before { content: "📋 "; }
+
+  .section-box {
+    background: var(--white-smoke);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--corn-gold);
+    border-radius: 0 8px 8px 0;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1.6rem;
+  }
+  .section-box.bean { border-left-color: var(--bean-red); }
+  .section-box.squash { border-left-color: var(--squash-amber); }
+  .section-box.green { border-left-color: var(--leaf-green); }
+  .section-box.sky { border-left-color: var(--sky-blue); }
+
+  .char-card {
+    background: var(--white-smoke);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 2px 6px rgba(92,61,30,0.07);
+  }
+  .char-card .char-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .char-card .char-name {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--bean-red);
+  }
+  .char-card .char-role {
+    font-size: 0.82rem;
+    background: var(--corn-gold);
+    color: var(--earth-brown);
+    padding: 0.15rem 0.6rem;
+    border-radius: 20px;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.04em;
+  }
+  .char-card .char-tradition {
+    font-size: 0.78rem;
+    background: var(--parchment-dark);
+    color: var(--text-mid);
+    padding: 0.15rem 0.55rem;
+    border-radius: 20px;
+    font-style: italic;
+  }
+
+  .chapter-card {
+    background: var(--white-smoke);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.3rem 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .chapter-num {
+    position: absolute;
+    top: -14px;
+    left: 20px;
+    background: var(--harvest-orange);
+    color: white;
+    font-size: 0.75rem;
+    font-family: 'Courier New', monospace;
+    padding: 0.2rem 0.7rem;
+    border-radius: 12px;
+    letter-spacing: 0.06em;
+  }
+  .chapter-card h3 { margin-top: 0.5rem; color: var(--bean-red); font-size: 1.18rem; }
+  .chapter-draft {
+    background: #f0f7ee;
+    border: 1px dashed var(--leaf-green);
+    border-radius: 6px;
+    padding: 0.8rem 1rem;
+    margin-top: 0.8rem;
+    font-style: italic;
+    color: #3a5c32;
+    font-size: 0.87rem;
+  }
+  .chapter-draft::before { content: "✍ Draft space: "; font-weight: bold; }
+
+  .verse-block {
+    background: var(--parchment-dark);
+    border-left: 4px solid var(--bean-red);
+    padding: 0.8rem 1.2rem;
+    margin: 0.8rem 0;
+    font-style: italic;
+    border-radius: 0 6px 6px 0;
+  }
+  .verse-ref {
+    display: block;
+    font-style: normal;
+    font-size: 0.8rem;
+    color: var(--earth-brown);
+    margin-top: 0.3rem;
+    font-family: 'Courier New', monospace;
+  }
+
+  .dq-list {
+    list-style: none;
+    padding: 0;
+  }
+  .dq-list li {
+    padding: 0.6rem 0.8rem 0.6rem 2.2rem;
+    position: relative;
+    border-bottom: 1px dotted var(--border);
+    font-size: 0.95rem;
+  }
+  .dq-list li::before {
+    content: "?";
+    position: absolute;
+    left: 0.5rem;
+    top: 0.55rem;
+    background: var(--corn-gold);
+    color: var(--earth-brown);
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.3rem;
+    text-align: center;
+  }
+  .dq-list li:last-child { border-bottom: none; }
+
+  .activity-card {
+    background: #f0f7ee;
+    border: 1px solid #a3c49a;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .activity-card h4 { color: var(--leaf-green); margin-top: 0; }
+
+  .tag-row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+  .tag {
+    font-size: 0.75rem;
+    background: var(--parchment-dark);
+    border: 1px solid var(--border);
+    padding: 0.15rem 0.55rem;
+    border-radius: 20px;
+    color: var(--text-mid);
+    font-family: 'Courier New', monospace;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+  .divider {
+    border: none;
+    border-top: 1px dashed var(--corn-gold);
+    margin: 1.8rem 0;
+  }
+
+  .intro-banner {
+    background: linear-gradient(135deg, var(--earth-brown), var(--bean-red));
+    color: var(--parchment);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .intro-banner strong { color: var(--squash-amber); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>"The Three Sisters and the Sukkah Dream"</h1>
+  <div class="subtitle">An Original Children's Midrash — Jewish &amp; Anishinaabe Traditions in Dialogue</div>
+  <div class="meta">OKCJS Hebrew School · Sukkot Educational Project · Working Document — v0.1</div>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('characters')">🌽 Characters</button>
+  <button class="tab-btn" onclick="showTab('chapters')">📖 Story Chapters</button>
+  <button class="tab-btn" onclick="showTab('sources')">📜 Source Materials</button>
+  <button class="tab-btn" onclick="showTab('guide')">🍎 Teacher's Guide</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ TAB 1: CHARACTERS -->
+<div id="tab-characters" class="tab-content active">
+
+  <h2>Character Compendium</h2>
+
+  <div class="intro-banner">
+    This story draws on two rich storytelling traditions — Jewish Midrash and Ojibway oral narrative. Every character below carries the weight of their tradition while reaching across difference toward the other. <strong>Characters marked with ✦ appear in the dream world.</strong>
+    <br><br>
+    <span style="font-size:0.85rem; opacity:0.8;">Note: Additional character details from the <em>sukkot_story_characters</em> Google Sheet (cmannaberg@gmail.com) can be merged into the cards below — placeholder sections are marked.</span>
+  </div>
+
+  <!-- THE CHILD -->
+  <div class="char-card">
+    <div class="char-header">
+      <span class="char-name">The Child</span>
+      <span class="char-role">Protagonist</span>
+      <span class="char-tradition">Jewish / OKCJS student</span>
+    </div>
+    <div class="tag-row">
+      <span class="tag">waking world</span>
+      <span class="tag">dream world</span>
+      <span class="tag">gender-flexible</span>
+    </div>
+    <p>A young student at OKCJS who has spent the season helping grow multicolored dent corn and rattlesnake beans in the synagogue garden. On the first night of Sukkot, full of homemade posole made from that very harvest, the child falls asleep in the sukkah — surrounded by the corn stalks they helped tend. The child is curious, open-hearted, and carries a growing sense that the land beneath the sukkah has a history that predates their congregation.</p>
+    <p><strong>Arc:</strong> The child moves from comfortable belonging to honest reckoning — listening without defensiveness, acknowledging historical harm with grace, and discovering that love across difference is itself a sacred act.</p>
+    <div class="placeholder">Additional character notes from sukkot_story_characters sheet — add here (age, name if given, personality details, specific garden memories).</div>
+  </div>
+
+  <!-- THE THREE SISTERS -->
+  <h3>✦ The Three Sisters <span style="font-weight:normal; font-size:0.9rem; color:#7a5c1e;">(Ojibway / Anishinaabe — appear in the dream)</span></h3>
+  <p style="margin-bottom:1rem; font-size:0.9rem;">In Ojibway tradition the Three Sisters — Corn, Beans, and Squash — are not merely crops but living beings, spiritual helpers, and sisters to one another. They grow together symbiotically: corn rises tall and strong, beans climb the corn stalk and fix nitrogen in the soil, squash spreads wide and shades the ground against weeds and drought. In this story they appear as warm, ancient, playful young women who recognize the sukkah immediately as a harvest dwelling.</p>
+
+  <div class="char-card">
+    <div class="char-header">
+      <span class="char-name">Corn — Mandaamin</span>
+      <span class="char-role">Eldest Sister</span>
+      <span class="char-tradition">Ojibway tradition ✦</span>
+    </div>
+    <div class="tag-row"><span class="tag">dream world</span><span class="tag">eldest</span><span class="tag">stately</span></div>
+    <p><strong>Ojibway name:</strong> <em>Mandaamin</em> (the gift). Tall, dignified, crowned with silken tassels. She speaks slowly, with great weight — she is the one who carries the longest memory. She knows about the land: who planted here, who was displaced, what was taken and what was given. She does not soften hard truths but delivers them without cruelty.</p>
+    <p><strong>Voice:</strong> Ceremonial, measured. Her words feel like something remembered rather than invented.</p>
+    <p><strong>Key moment:</strong> She is the first to recognize the sukkah — "You left the roof open to the sky, and hung what you grew. I know this dwelling."</p>
+    <div class="placeholder">Additional notes from sheet — traditional Mandaamin story context, ceremonial role, appearance details, any specific lines drafted.</div>
+  </div>
+
+  <div class="char-card">
+    <div class="char-header">
+      <span class="char-name">Beans — Ojiins</span>
+      <span class="char-role">Middle Sister</span>
+      <span class="char-tradition">Ojibway tradition ✦</span>
+    </div>
+    <div class="tag-row"><span class="tag">dream world</span><span class="tag">quick</span><span class="tag">climbing</span></div>
+    <p>Lithe and quick, she winds her arms when she talks as if always reaching for something higher. She is warm and eager — the connector, the one who makes the conversation move. She represents the web of relationship: Beans feeds the soil that feeds Corn, just as one act of welcome feeds the next generation of welcome.</p>
+    <p><strong>Voice:</strong> Quick, warm, sometimes talking before she has finished thinking. Delights in wordplay and puns. Asks the child lots of questions.</p>
+    <p><strong>Key moment:</strong> She notices the child's rattlesnake beans hanging to dry in the sukkah and laughs with recognition: "Those are my cousins!"</p>
+    <div class="placeholder">Additional notes from sheet — bean varieties, nixtamalization role, specific lines drafted.</div>
+  </div>
+
+  <div class="char-card">
+    <div class="char-header">
+      <span class="char-name">Squash — Okosimaan</span>
+      <span class="char-role">Youngest Sister</span>
+      <span class="char-tradition">Ojibway tradition ✦</span>
+    </div>
+    <div class="tag-row"><span class="tag">dream world</span><span class="tag">sprawling</span><span class="tag">nurturing</span></div>
+    <p>Low and wide, comfortable taking up space, fiercely protective of those she loves. She is the nurturer — she covers the ground, keeps it cool and moist, shelters the small creatures. She is the first to hug the child, the one who will not let the conversation end in grief.</p>
+    <p><strong>Voice:</strong> Soft, unhurried, physical. She speaks in images. She is drawn to the child's posole — "You made us into something warm you could share. That is how love works."</p>
+    <p><strong>Key moment:</strong> When the child apologizes for the land, Squash takes their hands: "Saying it out loud is a seed. Now help it grow."</p>
+    <div class="placeholder">Additional notes from sheet — squash varieties, visual description, specific lines drafted.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ANCESTRAL FIGURES -->
+  <h3>✦ Ancestral and Supernatural Figures</h3>
+
+  <div class="char-card">
+    <div class="char-header">
+      <span class="char-name">Boaz</span>
+      <span class="char-role">Biblical Ancestor</span>
+      <span class="char-tradition">Hebrew Bible ✦</span>
+    </div>
+    <div class="tag-row"><span class="tag">dream world</span><span class="tag">biblical</span><span class="tag">Book of Ruth</span></div>
+    <p>Wealthy Israelite farmer of Bethlehem who appears in the dream as a weathered, sun-darkened man with honest hands — a man of the field, not a throne. He is known for his practice of <em>pe'ah</em> — leaving the corners of his fields unharvested so that Ruth the Moabite stranger, and others without land, could glean.</p>
+    <p><strong>Significance:</strong> Boaz models the ethics the story calls the child toward. His very story in the Book of Ruth is about welcoming someone from another people across the line of cultural difference. He appears at the dream fire already in conversation with the Ojibway Grandmother as if they have known each other across centuries.</p>
+    <p><strong>Voice:</strong> Gruff, generous, embarrassed by praise. He talks about barley, about watching for who goes hungry at harvest edges.</p>
+    <div class="placeholder">Additional notes from sheet — specific lines, midrashic expansions of Boaz's character, his relationship to the Grandmother character.</div>
+  </div>
+
+  <div class="char-card">
+    <div class="char-header">
+      <span class="char-name">The Bubbie / Ancient Rabbi</span>
+      <span class="char-role">Jewish Departed Ancestor</span>
+      <span class="char-tradition">Jewish tradition ✦</span>
+    </div>
+    <div class="tag-row"><span class="tag">dream world</span><span class="tag">ancestral</span><span class="tag">fire scene</span></div>
+    <p>An elder from the child's own Jewish lineage — part grandmother (<em>bubbie</em>), part ancient rabbi — who sits at the fire and speaks Yiddish mixed with Hebrew. She has survived things. Her presence says: our people know what it means to lose land, to wander, to be the stranger. That memory is not a weapon but a compass.</p>
+    <p><strong>Voice:</strong> Warm, gently ironic, a bit cryptic. She asks questions rather than delivering lectures.</p>
+    <div class="placeholder">Additional notes from sheet — name, specific backstory, relationship to the child, key lines.</div>
+  </div>
+
+  <div class="char-card">
+    <div class="char-header">
+      <span class="char-name">The Ojibway Grandmother</span>
+      <span class="char-role">Anishinaabe Departed Ancestor</span>
+      <span class="char-tradition">Ojibway / Anishinaabe tradition ✦</span>
+    </div>
+    <div class="tag-row"><span class="tag">dream world</span><span class="tag">ancestral</span><span class="tag">fire scene</span></div>
+    <p>An elder from the original Anishinaabe people of southwest Michigan — the Kalamazoo watershed, the land beneath the sukkah. She speaks with the authority of someone who has never left this land, even after everything. She does not perform bitterness but she does not pretend history away. She is capable of great warmth toward the Jewish child precisely because she has seen what it costs to survive as a people.</p>
+    <p><strong>Voice:</strong> Deliberate, direct, occasionally funny in a way that catches you off guard. She and the Bubbie have found a kind of friendship at the fire — two women who have survived the unsurvivable.</p>
+    <div class="placeholder">Additional notes from sheet — name in Ojibway, specific backstory, key lines, any cultural protocols to observe in her portrayal.</div>
+  </div>
+
+  <div class="char-card">
+    <div class="char-header">
+      <span class="char-name">The Angels</span>
+      <span class="char-role">Supernatural Witnesses</span>
+      <span class="char-tradition">Jewish tradition ✦</span>
+    </div>
+    <div class="tag-row"><span class="tag">dream world</span><span class="tag">peripheral</span><span class="tag">witnesses</span></div>
+    <p>In Jewish tradition, angels inhabit the sukkah — the <em>ushpizin</em>, the exalted guests invited each night. In this dream the angels do not speak. They hover at the edges of the firelight, patient and present, the way witnesses hover at a ceremony. Their presence consecrates the reconciliation.</p>
+    <p><strong>Visual note:</strong> They might be described not as winged European figures but as light — warm amber at the edges of the dream, the way stars appear just when the eye stops looking directly at them.</p>
+    <div class="placeholder">Additional notes from sheet — visual treatment, any specific named angels from ushpizin tradition to reference.</div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ TAB 2: CHAPTERS -->
+<div id="tab-chapters" class="tab-content">
+
+  <h2>Story Chapter Outline</h2>
+
+  <div class="intro-banner">
+    This is a working outline for iterative expansion. Each chapter card holds a structural summary, thematic notes, and a draft space. The story is structured as a dream narrative with a waking frame — the sukkah as liminal portal between worlds. <strong>Estimated final length: 4,000–7,000 words (picture book chapter-book hybrid format).</strong>
+  </div>
+
+  <div class="chapter-card">
+    <span class="chapter-num">PROLOGUE / FRAME</span>
+    <h3>The Garden and the Table</h3>
+    <div class="tag-row"><span class="tag">waking world</span><span class="tag">setting</span><span class="tag">sensory grounding</span></div>
+    <p><strong>Summary:</strong> The story opens before Sukkot — in the synagogue garden, where the child has been helping grow the corn and beans all season. We see the plants growing tall and twining together. We feel the child's attachment to this food they helped make. Then: the harvest. The posole dinner. The sukkah decorated with corn stalks from the garden itself.</p>
+    <p><strong>Key beats:</strong></p>
+    <ul>
+      <li>The planting and the tending — hands in soil, watching the bean vines climb the corn</li>
+      <li>Chag HaAsif — the ingathering — explained gently: "Sukkot is when we say thank you to the earth"</li>
+      <li>The posole stew, its colors and smell, nixtamalization mentioned lightly</li>
+      <li>The sukkah: its open roof, its fragility, the stars visible overhead</li>
+      <li>The child curling up to sleep, full and warm, the corn stalks rustling in the night wind</li>
+    </ul>
+    <p><strong>Thematic note:</strong> Establish the sukkah as <em>both</em> Jewish sacred space and, implicitly, as a structure that echoes harvest shelters across many cultures. The corn stalks are the hinge — they will carry the child into the dream.</p>
+    <div class="chapter-draft">Draft text or scene notes go here. What does the garden smell like in late September in Kalamazoo? What is the child's specific memory of planting the first seed?</div>
+  </div>
+
+  <div class="chapter-card">
+    <span class="chapter-num">CHAPTER 1</span>
+    <h3>The Corn Stalks Move</h3>
+    <div class="tag-row"><span class="tag">dream entry</span><span class="tag">threshold</span><span class="tag">liminal space</span></div>
+    <p><strong>Summary:</strong> The moment of crossing. The child is asleep in the sukkah. The corn stalks begin to move — not in wind but with intention. The sukkah's open roof becomes a portal: the stars brighten, the schach (branches overhead) become forest canopy, the temporary walls dissolve into something older. The Three Sisters step through the rustling corn.</p>
+    <p><strong>Key beats:</strong></p>
+    <ul>
+      <li>The quality of light changes — golden, warm, timeless</li>
+      <li>The smell of posole deepens, becomes something ancient</li>
+      <li>Corn arrives first, her silken tassels catching the dream-light</li>
+      <li>"You left the roof open to the sky, and hung what you grew. I know this dwelling."</li>
+      <li>The child doesn't run — something in them recognizes this moment</li>
+    </ul>
+    <p><strong>Thematic note:</strong> The sukkah's designed impermanence — its openness, its between-ness — is the theological and narrative engine. This is why the dream is possible here and not in the house.</p>
+    <div class="chapter-draft">Draft the moment of crossing. How does the child experience the threshold? Is it gradual (the walls grow softer, the corn taller) or sudden (a blink and the world has changed)?</div>
+  </div>
+
+  <div class="chapter-card">
+    <span class="chapter-num">CHAPTER 2</span>
+    <h3>We Know This Food</h3>
+    <div class="tag-row"><span class="tag">recognition</span><span class="tag">connection</span><span class="tag">nixtamalization</span></div>
+    <p><strong>Summary:</strong> The Three Sisters discover the posole pot and the hanging rattlesnake beans. Beans laughs with delight at her "cousins." Corn examines the posole with recognition — she explains nixtamalization, the ancient process of treating corn with wood ash or lime that makes its nutrients available. This is knowledge the sisters gave. The child begins to understand that the food they ate tonight is a vessel of cross-cultural transmission.</p>
+    <p><strong>Key beats:</strong></p>
+    <ul>
+      <li>Beans spots the dried rattlesnake beans: "Those are my cousins! You grew them in your holy garden?"</li>
+      <li>Corn lifts the lid of the posole pot, breathes it in deeply</li>
+      <li>Corn explains nixtamalization — gently, not lecturing: "Your grandmothers learned to do this from someone. Everyone who learned it, learned it from us."</li>
+      <li>Squash: "You made us into something warm you could share. That is how love works."</li>
+      <li>The child begins to ask questions</li>
+    </ul>
+    <p><strong>Thematic note:</strong> Food as a site of cultural transmission, generosity, and sometimes unacknowledged debt. The posole is a gift the child received without knowing the name of the giver.</p>
+    <div class="chapter-draft">Draft the posole recognition scene. What does Corn say exactly? How does the child receive the knowledge that what they ate tonight connects them to something much older?</div>
+  </div>
+
+  <div class="chapter-card">
+    <span class="chapter-num">CHAPTER 3</span>
+    <h3>Two Festival Peoples</h3>
+    <div class="tag-row"><span class="tag">cultural exchange</span><span class="tag">harvest festivals</span><span class="tag">oral tradition</span></div>
+    <p><strong>Summary:</strong> The child explains Sukkot — Chag HaAsif, the Festival of Ingathering, one of three pilgrimage festivals. The Three Sisters share their own harvest traditions. Both peoples have songs for thanking the earth. Both peoples have festival structures that are temporary — the sukkah, the harvest lodge. Both peoples tell stories by firelight about who they are. A deep recognition of parallel forms of belonging unfolds.</p>
+    <p><strong>Key beats:</strong></p>
+    <ul>
+      <li>Child explains: "We build a hut every year and eat in it for a week to remember that we wandered in the wilderness. And to say thank you for the harvest."</li>
+      <li>Corn: "Every people who knows the land builds a harvest dwelling. You are not so different from us."</li>
+      <li>Both peoples as survivors — the child knows the word <em>Shoah</em>; the Three Sisters know the word <em>removal</em></li>
+      <li>Brief parallel: the Jewish people lost their homeland and wandered; the Anishinaabe were forced from theirs. Two wandering peoples, both still here.</li>
+      <li>A moment of deep recognition: "We are both people who nearly lost everything and did not."</li>
+    </ul>
+    <p><strong>Thematic note:</strong> This is the emotional heart of the story's first movement. The child discovers that their tradition is not unique in its suffering or its resilience — and that this is a gift, not a diminishment.</p>
+    <div class="chapter-draft">Draft the parallel-survivor exchange. This is delicate — the two histories are different in scale and kind. How do the Sisters honor this without flattening the differences?</div>
+  </div>
+
+  <div class="chapter-card">
+    <span class="chapter-num">CHAPTER 4</span>
+    <h3>The Land Under the Sukkah</h3>
+    <div class="tag-row"><span class="tag">land acknowledgment</span><span class="tag">honest reckoning</span><span class="tag">apology</span></div>
+    <p><strong>Summary:</strong> The hardest and most important scene. Corn speaks directly: the land beneath this sukkah, this synagogue, this garden — it belongs to the Anishinaabe. It was not sold, it was taken. The child listens without flinching, without becoming defensive. The child apologizes — not with shame-collapse but with gravity and love. Squash takes the child's hands: "Saying it out loud is a seed. Now help it grow."</p>
+    <p><strong>Key beats:</strong></p>
+    <ul>
+      <li>Corn, measured: "You built your harvest house on our land. We are not angry at you. But we need you to know."</li>
+      <li>The child goes quiet. Lets it land. Doesn't argue or explain.</li>
+      <li>The child: "I'm sorry. I didn't know. And I think... some of us did know and looked away."</li>
+      <li>Corn: "That is an honest thing to say."</li>
+      <li>Beans, gently: "The knowing is the beginning. What do you do with the knowing?"</li>
+      <li>Squash takes hands: "Saying it out loud is a seed. Now help it grow."</li>
+      <li>Reference to pe'ah — leaving the corner of the field: "Your own Torah says: leave the edges for those who have nothing. Do you know why? Because the land was never only yours."</li>
+    </ul>
+    <p><strong>Thematic note:</strong> This scene must not feel like a lesson delivered to a child-shaped receptacle. The child's response should model graceful reckoning — not performative guilt, but honest presence. Pe'ah is the bridge: the Torah already knew this.</p>
+    <div class="chapter-draft">Draft the apology scene. This is the most delicate passage in the story. The tone should be: grief held with love. The child should feel bigger after this scene, not smaller.</div>
+  </div>
+
+  <div class="chapter-card">
+    <span class="chapter-num">CHAPTER 5</span>
+    <h3>The Fire at the Edge of the Dream</h3>
+    <div class="tag-row"><span class="tag">ancestral meeting</span><span class="tag">Boaz</span><span class="tag">ushpizin</span></div>
+    <p><strong>Summary:</strong> The scene deepens. The dream shifts — a fire appears at the edge of the sukkah/forest. Around it: Boaz, the Bubbie/ancient Rabbi, and the Ojibway Grandmother. They have been talking for a long time — longer than the child has been alive. Boaz speaks about pe'ah. The Grandmother speaks about the land. The Bubbie watches the child with deep pride. Angels hover at the edges, amber light at the periphery of vision.</p>
+    <p><strong>Key beats:</strong></p>
+    <ul>
+      <li>The child approaches the fire — the ancestors don't seem surprised</li>
+      <li>Boaz, gruff: "I left the corners of my field. Ruth the Moabite — she came from somewhere else. I did not ask her to become like me before I fed her."</li>
+      <li>The Grandmother: "Your Torah has always known. You just have to choose to practice it."</li>
+      <li>The Bubbie takes the child's face in her hands. She doesn't need to say much.</li>
+      <li>The angels: present, witnessing, not speaking — amber light at the edges</li>
+      <li>The ushpizin connection: in Jewish tradition we invite ancestors into the sukkah each night — this is that, dreamworld</li>
+    </ul>
+    <p><strong>Thematic note:</strong> The ancestors together embody the story's central argument: that the ethics needed to cross this cultural divide are already present in both traditions. They do not need to be invented — they need to be chosen.</p>
+    <div class="chapter-draft">Draft the fire scene. What is the quality of the firelight? What do Boaz and the Grandmother say to each other when the child arrives? What does the Bubbie know that she doesn't say?</div>
+  </div>
+
+  <div class="chapter-card">
+    <span class="chapter-num">CHAPTER 6</span>
+    <h3>Morning: Posole and Rustling Corn</h3>
+    <div class="tag-row"><span class="tag">waking frame</span><span class="tag">liminal</span><span class="tag">resolution</span></div>
+    <p><strong>Summary:</strong> The child wakes in the sukkah. Dawn. The smell of posole warming. The corn stalks still. The stars gone. But: the world feels different — larger, older, more beloved. The child isn't sure what was dream and what was real. The final image: the child holds a dried rattlesnake bean — wondering if it was always in their pocket or if someone put it there.</p>
+    <p><strong>Key beats:</strong></p>
+    <ul>
+      <li>The sensory return: posole smell, morning cold, stars fading</li>
+      <li>The child's quiet: "Something happened in there."</li>
+      <li>The question of dream vs. real left genuinely open</li>
+      <li>The rattlesnake bean in the pocket — the physical trace</li>
+      <li>Final line (draft): "She turned the bean over in her hand. It was the same bean. It was completely different."</li>
+    </ul>
+    <p><strong>Thematic note:</strong> The midrashic tradition never fully separates story from truth. The dream was real in all the ways that matter. The bean is the proof.</p>
+    <div class="chapter-draft">Draft the waking scene and final image. Consider: what does the child do first when they go back inside? Do they tell anyone? Do they look at the corn stalks differently?</div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ TAB 3: SOURCES -->
+<div id="tab-sources" class="tab-content">
+
+  <h2>Source Materials &amp; Research Reference</h2>
+
+  <div class="section-box">
+    <h3>I. Torah &amp; Tanakh: Key Texts</h3>
+
+    <h4>Leviticus 23 — Sukkot Commandment</h4>
+    <div class="verse-block">
+      "You shall dwell in booths for seven days... so that your generations may know that I made the people of Israel dwell in booths when I brought them out of the land of Egypt."
+      <span class="verse-ref">Leviticus 23:42–43</span>
+    </div>
+    <div class="verse-block">
+      "When you reap the harvest of your land, you shall not reap your field to its very border, nor shall you gather the gleanings after your harvest. You shall leave them for the poor and for the stranger: I am the LORD your God."
+      <span class="verse-ref">Leviticus 23:22 (Pe'ah commandment, embedded in the Sukkot passage)</span>
+    </div>
+    <p><strong>Note for storytelling:</strong> The pe'ah commandment appears <em>inside</em> the chapter about harvest festivals — this is not coincidental. The Torah links the gratitude of harvest directly to the obligation to leave space at the edges for those without land. This is the textual bridge the story uses.</p>
+
+    <h4>Leviticus 19 — Pe'ah in fuller context</h4>
+    <div class="verse-block">
+      "When you reap the harvest of your land, you shall not reap to the very edges of your field, or gather the gleanings of your harvest... you shall leave them for the poor and for the alien. I am the LORD your God."
+      <span class="verse-ref">Leviticus 19:9–10</span>
+    </div>
+
+    <h4>Ruth 2 — Boaz and Pe'ah in practice</h4>
+    <div class="verse-block">
+      "So she [Ruth] gleaned in the field until evening. Then she beat out what she had gleaned, and it was about an ephah of barley... And Boaz said to his young men, 'Let her glean even among the sheaves, and do not reproach her.'"
+      <span class="verse-ref">Ruth 2:17, 2:15</span>
+    </div>
+    <div class="verse-block">
+      "Then Boaz said to Ruth, 'Now, listen, my daughter, do not go to glean in another field or leave this one, but keep close to my young women... I have charged the young men not to touch you.'"
+      <span class="verse-ref">Ruth 2:8–9</span>
+    </div>
+    <p><strong>Note:</strong> Boaz knows Ruth is a Moabite — a foreigner. He does not require her to become Israelite before treating her with dignity. The Book of Ruth is the paradigm case of welcoming the stranger across cultural difference — which is why Boaz appears in this dream.</p>
+
+    <h4>Deuteronomy 26 — The Farmer's Declaration</h4>
+    <div class="verse-block">
+      "A wandering Aramean was my ancestor; he went down into Egypt and lived there as an alien, few in number, and there he became a great nation, mighty and populous..."
+      <span class="verse-ref">Deuteronomy 26:5 — recited when bringing first fruits</span>
+    </div>
+    <p><strong>Note:</strong> This is the declaration made at the harvest offering — the foundational Jewish self-description as a wandering, migrant people. The memory of displacement is baked into the ritual of harvest gratitude.</p>
+  </div>
+
+  <div class="section-box bean">
+    <h3>II. Sukkot: Agricultural and Ritual Background</h3>
+
+    <div class="two-col">
+      <div>
+        <h4>Chag HaAsif — Festival of Ingathering</h4>
+        <p>One of the <em>Shalosh Regalim</em> (three pilgrimage festivals), Sukkot is explicitly agricultural in origin: it celebrates the completion of the harvest in the land of Israel. <em>Asif</em> means gathering, ingathering — the bringing in of what grew.</p>
+        <h4>The Sukkah as Liminal Space</h4>
+        <p>The sukkah is intentionally temporary, intentionally imperfect, intentionally open to sky. Halachically the schach (roof covering) must be natural, must let rain through, must allow one to see the stars. This designed vulnerability is the theological point: we are never fully at home. The sukkah is a dwelling between worlds.</p>
+      </div>
+      <div>
+        <h4>Ushpizin — The Exalted Guests</h4>
+        <p>Each night of Sukkot, according to Jewish tradition (especially Kabbalistic practice), we invite ancestral guests into the sukkah: Abraham, Isaac, Jacob, Moses, Aaron, Joseph, and David. In some traditions, corresponding matriarchs are invited. These are the ancestors who inhabit the liminal space with us.</p>
+        <h4>The Seven Species</h4>
+        <p>The Torah lists seven agricultural species of the Land of Israel (Deuteronomy 8:8): wheat, barley, vines, fig trees, pomegranates, olive trees, and honey (dates). Sukkot connects these to the harvest cycle. The <em>arba minim</em> (four species: lulav, etrog, myrtle, willow) are waved during Sukkot prayers.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-box squash">
+    <h3>III. Ojibway / Anishinaabe: Three Sisters Tradition</h3>
+
+    <h4>The Three Sisters as Agricultural Wisdom</h4>
+    <p>The Three Sisters — corn, beans, and squash — represent one of the most sophisticated examples of polyculture farming in the world. Developed over thousands of years by Indigenous peoples of North America, the system is ecologically elegant:</p>
+    <ul>
+      <li><strong>Corn</strong> grows tall, providing structural support for beans to climb</li>
+      <li><strong>Beans</strong> fix atmospheric nitrogen in the soil, fertilizing the corn and squash</li>
+      <li><strong>Squash</strong> spreads wide, shading the ground — suppressing weeds, retaining moisture, discouraging pests</li>
+    </ul>
+    <p>Together they provide a nutritionally complete diet: corn (carbohydrate), beans (protein and amino acids), squash (vitamins and minerals). They are not just crops but a system of mutual care.</p>
+
+    <h4>Three Sisters in Ojibway / Anishinaabe Culture</h4>
+    <p>For the Anishinaabe people of the Great Lakes region (including southwest Michigan, the setting of this story), the Three Sisters hold spiritual and ceremonial significance beyond agriculture. They are considered gifts from the Creator and are treated as living relatives, not commodities. Traditional Anishinaabe farming practices, oral stories, and ceremonies center the relationship between the people and the land as one of reciprocity and responsibility — <em>mino-bimaaatisiiwin</em> (the good life, living well in relationship).</p>
+
+    <h4>Nixtamalization</h4>
+    <p>The process of treating dried corn with an alkali solution (wood ash, limestone, or lime) — called <em>nixtamalization</em> from Nahuatl — dramatically increases the nutritional value of corn by releasing niacin and amino acids otherwise locked in the kernel. This process was developed by Indigenous peoples of Mesoamerica and spread north through trade and migration. The posole in this story has been nixtamalized — the corn the child ate has been transformed by ancient knowledge.</p>
+    <p><strong>Storytelling note:</strong> Nixtamalization is a powerful metaphor for cultural transmission — knowledge that transforms what it touches, passed across generations and peoples without always knowing the name of the original teachers.</p>
+
+    <h4>Michigan / Kalamazoo Land Context</h4>
+    <p>Southwest Michigan is the ancestral homeland of the Anishinaabe people, specifically the Potawatomi, Odawa (Ottawa), and Ojibway (Chippewa) nations — collectively the Three Fires Confederacy. The Kalamazoo River watershed, including the land on which OKCJS sits, was Anishinaabe territory for thousands of years before European settlement. Land cessions in the 1800s (including the Treaty of Chicago, 1833) transferred vast territories under duress. The Pokagon Band of Potawatomi remains in southwest Michigan today.</p>
+    <div class="placeholder">Additional Ojibway cultural consultation notes, specific story traditions around the Three Sisters, any permissions or protocols obtained from community members or cultural liaisons for this portrayal.</div>
+  </div>
+
+  <div class="section-box green">
+    <h3>IV. Cross-Cultural Agricultural Connections</h3>
+
+    <div class="two-col">
+      <div>
+        <h4>Harvest Festivals Across Cultures</h4>
+        <p>Every agricultural people has a harvest festival. The structural parallels between Sukkot and Indigenous harvest ceremonies (temporary harvest structures, communal eating, gratitude to the earth, ritual marking of the season's end) are not coincidence — they reflect a shared human response to the miracle of food.</p>
+        <h4>Pe'ah and Indigenous Gleaning Ethics</h4>
+        <p>Many Indigenous agricultural traditions also include practices of intentional sharing at the harvest — leaving food for those who come after, for animals, for the land itself. The concept that "the land is not fully yours" runs through many traditions. Pe'ah is not unique to Judaism — it is Jewish language for a broader human wisdom.</p>
+      </div>
+      <div>
+        <h4>Dent Corn and Rattlesnake Beans</h4>
+        <p>Multicolored dent corn (flour corn) and rattlesnake beans are both traditional varieties with deep roots in Indigenous North American agriculture. Growing them in the OKCJS synagogue garden is itself a bridge — these varieties were grown in this land long before the congregation arrived.</p>
+        <h4>Posole as Living Archive</h4>
+        <p>The posole stew served at the OKCJS Sukkot dinner is a living archive of cross-cultural transmission: Indigenous corn varieties, Indigenous preparation techniques (nixtamalization), shared at a Jewish harvest festival, on Anishinaabe land. Every bowl is a story.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-box sky">
+    <h3>V. Boaz, Ruth, and the Ethics of the Stranger</h3>
+    <p>The Book of Ruth is a Sukkot text — traditionally read on Shavuot but deeply connected to harvest. It is a story about a foreigner (Ruth the Moabite) who is welcomed into an Israelite family through the practice of gleaning — pe'ah — and through the deliberate generosity of Boaz. Key elements for this story:</p>
+    <ul>
+      <li>Ruth is a stranger who comes from a different people — and she is not asked to erase her identity before receiving welcome</li>
+      <li>Boaz instructs his workers to leave extra grain for her — exceeding the legal minimum</li>
+      <li>The text traces Ruth's descendants: she is the great-grandmother of King David</li>
+      <li>Midrashic tradition celebrates Boaz for his extraordinary hospitality and ethical seriousness</li>
+      <li>The name <em>Boaz</em> means "in him is strength" — the strength of generosity</li>
+    </ul>
+    <div class="placeholder">Additional midrashic sources on Boaz from Rabbi Berkowitz's class notes — insert here. Specific midrashim about Boaz's character and practice of pe'ah.</div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ TAB 4: TEACHER'S GUIDE -->
+<div id="tab-guide" class="tab-content">
+
+  <h2>Teacher's Guide — OKCJS Hebrew School</h2>
+
+  <div class="intro-banner">
+    This story is designed to be emotionally moving and spiritually rich while remaining age-appropriate for Hebrew school students. It asks children to hold complexity — two traditions, historical harm, genuine love across difference — without resolving into easy answers. The teacher's role is to <strong>hold the space</strong>, not to summarize the lesson.
+    <br><br>
+    Estimated grade range: <strong>3rd–7th grade</strong> (adapt discussion depth by grade). Best used in the week before or during Sukkot, ideally connected to the actual synagogue garden and Sukkot dinner.
+  </div>
+
+  <div class="section-box">
+    <h3>Learning Objectives</h3>
+    <p>By the end of this story and discussion, students should be able to:</p>
+    <ol>
+      <li>Name the agricultural origins of Sukkot (Chag HaAsif) and explain pe'ah in their own words</li>
+      <li>Describe the Three Sisters agricultural system and its significance in Ojibway tradition</li>
+      <li>Identify at least two parallels between Jewish and Anishinaabe relationships to land and harvest</li>
+      <li>Explain what a land acknowledgment is and why it matters</li>
+      <li>Describe what the story models about how to listen and respond to historical harm</li>
+      <li>Connect the synagogue garden's corn and beans to the story's larger themes</li>
+    </ol>
+  </div>
+
+  <div class="section-box bean">
+    <h3>Discussion Questions</h3>
+
+    <h4>Before Reading</h4>
+    <ul class="dq-list">
+      <li>Have you ever grown food? What did it feel like to eat something you grew yourself?</li>
+      <li>What do you know about Sukkot? Why do you think we build a sukkah instead of just having a party inside?</li>
+      <li>Has anyone ever told you a story that felt so real you weren't sure afterward if it actually happened?</li>
+    </ul>
+
+    <h4>After Reading — Understanding the Story</h4>
+    <ul class="dq-list">
+      <li>Why does the dream start in the sukkah and not in the house? What is special about the sukkah that makes it a portal?</li>
+      <li>What does Corn mean when she says "You left the roof open to the sky, and hung what you grew. I know this dwelling"?</li>
+      <li>Beans says the rattlesnake beans are her "cousins." What does she mean? Why does that matter?</li>
+      <li>What is nixtamalization? Why does the story spend time on it?</li>
+      <li>Why does Boaz appear in the dream? What does he represent?</li>
+      <li>When Corn tells the child about whose land this is, the child doesn't argue or explain. Why is that the right response? Why might it be hard?</li>
+      <li>What does Squash mean when she says "Saying it out loud is a seed. Now help it grow"?</li>
+      <li>Why does the story end with a bean in the child's pocket? Did someone put it there?</li>
+    </ul>
+
+    <h4>Going Deeper — For Older Students</h4>
+    <ul class="dq-list">
+      <li>The story says both Jewish people and Anishinaabe people are "peoples who nearly lost everything and did not." Is this a fair comparison? What is similar and what is different about these histories?</li>
+      <li>Pe'ah says to leave the corners of the field for the poor and the stranger. The story connects this to the land itself — the idea that the land was never fully ours. Do you agree with this connection?</li>
+      <li>The Bubbie and the Ojibway Grandmother are sitting together at the fire as if they've known each other a long time. What do you imagine they talk about?</li>
+      <li>Is this story midrash? What makes midrash different from a regular story?</li>
+      <li>If you were the child in this story, what would you do differently when you woke up? What would you do the same?</li>
+      <li>What does the story suggest a "land acknowledgment" should include — not just the words but the actions?</li>
+    </ul>
+  </div>
+
+  <div class="section-box squash">
+    <h3>Garden Activity Connections</h3>
+
+    <div class="activity-card">
+      <h4>Three Sisters Garden Observation</h4>
+      <p>Before or during the story unit, bring students to the synagogue garden to observe the corn, beans, and squash growing together. Ask them to notice: how do the plants relate to each other? Where are the beans climbing? What is the squash covering?</p>
+      <p><strong>Extension:</strong> Have students sketch the Three Sisters planting and label each plant's role in the system.</p>
+    </div>
+
+    <div class="activity-card">
+      <h4>Harvest and Pe'ah Practice</h4>
+      <p>When harvesting from the garden, practice pe'ah deliberately: leave some beans, leave some corn for gleaning. Discuss: who might glean from our garden? Who are the "strangers and poor" in our community?</p>
+    </div>
+
+    <div class="activity-card">
+      <h4>Posole Connection</h4>
+      <p>At the Sukkot dinner, before eating the posole, share the brief story of nixtamalization. Ask: this food carries a 3,000-year-old process. Who taught it? Where did it travel? What other things do we eat or know that came from people we never met?</p>
+    </div>
+
+    <div class="activity-card">
+      <h4>Sukkah Decoration: Three Sisters Stalks</h4>
+      <p>When decorating the sukkah with corn stalks from the garden, pause to acknowledge: these stalks come from seeds that were grown on Anishinaabe land. Have students help hang them with that awareness.</p>
+    </div>
+
+    <div class="activity-card">
+      <h4>Bean Seed Saving</h4>
+      <p>Dry and save rattlesnake bean seeds for next year's garden. Each student takes a seed home. Connect this to the end of the story: the bean in the pocket. What will they do with this seed?</p>
+    </div>
+  </div>
+
+  <div class="section-box green">
+    <h3>Sukkot Ritual Connections</h3>
+
+    <div class="two-col">
+      <div>
+        <h4>The Sukkah as Liminal Space</h4>
+        <p>Before building or entering the sukkah, discuss its designed impermanence. The sukkah is meant to be fragile, open, between worlds. Ask: why would we want our holy space to be temporary? What does that teach us?</p>
+        <p>Connect to the story: the sukkah is the portal precisely because it is between worlds — not fully outside, not fully inside, not fully of the present.</p>
+
+        <h4>Ushpizin — Inviting the Ancestors</h4>
+        <p>Practice the ushpizin ritual of inviting ancestral guests into the sukkah. After reading the story, add: who else might we invite? The story suggests we can invite across traditions — can we invite the Ojibway grandmothers to our sukkah?</p>
+      </div>
+      <div>
+        <h4>Pe'ah in Practice</h4>
+        <p>Connect pe'ah to local food justice. What organizations in Kalamazoo work with food access? How might the congregation practice pe'ah beyond the garden — at the Sukkot dinner, in the broader community?</p>
+
+        <h4>Land Acknowledgment at Sukkot Dinner</h4>
+        <p>Write a communal land acknowledgment for the OKCJS Sukkot dinner, crafted with student input. Include both acknowledgment of the Anishinaabe homeland and a commitment to specific action. Read it before eating the posole.</p>
+        <p><em>Resource: Pokagon Band of Potawatomi Nation website for appropriate language and relationship-building context.</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-box sky">
+    <h3>A Note on Cultural Sensitivity</h3>
+    <p>This story portrays Ojibway/Anishinaabe characters and traditions with deep respect and care. However, teachers using this story should be aware of the following:</p>
+    <ul>
+      <li><strong>This story was written by a Jewish author</strong>, not an Anishinaabe author. It should be presented to students with this transparency. It is an act of respectful imagination, not an authoritative account of Anishinaabe belief.</li>
+      <li><strong>Seek community input:</strong> If possible, invite a member of the Pokagon Band of Potawatomi or another local Anishinaabe community member to read or respond to the story before it is used in class. Their feedback is more important than the story.</li>
+      <li><strong>Avoid treating the Three Sisters as "mascots"</strong> for the Jewish community's harvest project. They are sacred figures in a living tradition, not props for our story. The story tries to honor this — the Sisters are subjects with their own voices and authority.</li>
+      <li><strong>A land acknowledgment is a beginning, not an ending.</strong> If students ask "but what do we DO about the land?" — that is the right question. There is no simple answer, and the story doesn't pretend to offer one. That discomfort is part of the lesson.</li>
+    </ul>
+    <div class="placeholder">Notes from any community consultation with Pokagon Band of Potawatomi or other Anishinaabe community members — add here before classroom use.</div>
+  </div>
+
+  <div class="section-box">
+    <h3>Midrash Writing Extension</h3>
+    <p>After hearing the story, invite students to write their own midrash in response. Possible prompts:</p>
+    <ul>
+      <li>"Write the conversation between the Bubbie and the Ojibway Grandmother before the child arrives at the fire."</li>
+      <li>"What does the child do the next morning with the bean they found in their pocket?"</li>
+      <li>"Boaz meets one of the Three Sisters in a field. What do they talk about?"</li>
+      <li>"What do the angels see from the edges of the dream? What do they report back?"</li>
+    </ul>
+    <p><strong>Note:</strong> Midrash is not fan fiction — it is a serious Jewish practice of entering the gaps in a sacred story with imaginative attention and ethical intention. Frame the writing prompt in these terms.</p>
+  </div>
+
+  <div class="section-box bean">
+    <h3>Further Resources for Teachers</h3>
+    <ul>
+      <li><strong>Robin Wall Kimmerer,</strong> <em>Braiding Sweetgrass</em> — essential reading on Indigenous plant knowledge and gratitude; the Three Sisters chapter is directly relevant</li>
+      <li><strong>Pokagon Band of Potawatomi Nation</strong> — pokagonband-nsn.gov — for land acknowledgment language and community contact</li>
+      <li><strong>Leviticus 23 with Rashi</strong> — commentary on the harvest festivals and pe'ah</li>
+      <li><strong>The Book of Ruth</strong> — read in full with students as a companion text</li>
+      <li><strong>Midrash writing resources</strong> from Rabbi Berkowitz's class — the author studies with Rabbi Berkowitz; request handouts for classroom use</li>
+      <li><strong>Native Land Digital</strong> — native-land.ca — interactive map showing Indigenous territories; look up the OKCJS address</li>
+    </ul>
+    <div class="placeholder">Additional resources from Rabbi Berkowitz, OKCJS garden program materials, any community partnership contacts — add here.</div>
+  </div>
+
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
